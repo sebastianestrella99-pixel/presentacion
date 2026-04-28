@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Racionalidad en el Estrés Académico</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; }
+        .slide { display: none; opacity: 0; transition: opacity 0.5s ease-in-out; }
+        .slide.active { display: flex; opacity: 1; }
+        .animate-fade-in-down {
+            animation: fadeInDown 0.5s ease-out;
+        }
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 h-screen w-full flex flex-col overflow-hidden">
+
+    <!-- Header / Barra de progreso -->
+    <div class="w-full bg-white shadow-sm z-10 relative">
+        <div class="h-2 bg-gray-200 w-full">
+            <div id="progressBar" class="h-2 bg-red-900 transition-all duration-500 ease-out" style="width: 20%;"></div>
+        </div>
+        <div class="flex justify-between items-center px-6 py-4">
+            <div class="font-bold text-red-900 text-xl tracking-tight">Proyecto de Vinculación</div>
+            <div class="text-gray-500 font-medium text-sm bg-gray-100 px-3 py-1 rounded-full">
+                Diapositiva <span id="currentSlideNum">1</span> de 5
+            </div>
+        </div>
+    </div>
+
+    <!-- Área Principal de Diapositivas -->
+    <div class="flex-grow relative overflow-hidden px-4 md:px-12 py-6">
+
+        <!-- Diapositiva 1: Portada -->
+        <div class="slide active flex-col items-center justify-center h-full space-y-8 text-center" id="slide-0">
+            <div class="bg-red-900 text-white p-6 rounded-2xl shadow-xl max-w-3xl w-full">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Estrés Académico y Racionalidad</h1>
+                <p class="text-xl md:text-2xl text-red-100">Un análisis desde el modelo DSRP</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-red-900 w-full max-w-3xl">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center justify-center gap-2">
+                    <i data-lucide="users" class="text-red-900"></i> Equipo de Vinculación
+                </h2>
+                <div class="flex flex-wrap justify-center gap-4 text-gray-600 font-medium text-lg">
+                    <span class="bg-gray-100 px-4 py-2 rounded-full">Brito Micaela</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full">Encalada Stephanie</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full">Segura Santiago</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full">Loor Jhonatan</span>
+                    <span class="bg-gray-100 px-4 py-2 rounded-full">Pilahuicin Elvia</span>
+                </div>
+                <p class="mt-6 text-gray-500 font-semibold">Universidad de Las Américas (UDLA)</p>
+            </div>
+        </div>
+
+        <!-- Diapositiva 2: Los Agentes y la Racionalidad -->
+        <div class="slide flex-col h-full space-y-6" id="slide-1">
+            <div class="mb-6 animate-fade-in-down">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Los Agentes y la Racionalidad</h1>
+                <h2 class="text-xl text-gray-500 font-medium">¿Actúan de forma absolutamente racional o existen factores limitantes?</h2>
+                <div class="h-1 w-20 bg-red-900 mt-4 rounded-full"></div>
+            </div>
+            <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-900">
+                <p class="text-xl text-gray-800 font-medium">
+                    <strong>Respuesta:</strong> Los agentes (estudiantes) <span class="text-red-700 font-bold">NO</span> actúan de forma absolutamente racional. Operan bajo una <strong>racionalidad limitada</strong>.
+                </p>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mt-4 mb-2">Factores que limitan la racionalidad:</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <i data-lucide="brain" class="w-10 h-10 text-red-900 mb-3"></i>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Cognitivos y Emocionales</h4>
+                    <p class="text-gray-600">La sobrecarga académica genera altos niveles de ansiedad, fatiga y agotamiento mental, reduciendo la capacidad de tomar decisiones óptimas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <i data-lucide="clock" class="w-10 h-10 text-red-900 mb-3"></i>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Información y Tiempo</h4>
+                    <p class="text-gray-600">La fricción de transitar entre la modalidad presencial y virtual dificulta el procesamiento de información y la organización del tiempo.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                    <i data-lucide="alert-triangle" class="w-10 h-10 text-red-900 mb-3"></i>
+                    <h4 class="font-bold text-lg text-gray-800 mb-2">Contextuales</h4>
+                    <p class="text-gray-600">Las presiones institucionales, fallos de comunicación y cambios bruscos en las dinámicas de evaluación limitan las alternativas de acción.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 3: Gestión de las Limitaciones -->
+        <div class="slide flex-col h-full space-y-6" id="slide-2">
+            <div class="mb-6 animate-fade-in-down">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Gestión de las Limitaciones</h1>
+                <h2 class="text-xl text-gray-500 font-medium">¿Cómo manejan los estudiantes estas limitaciones en el sistema?</h2>
+                <div class="h-1 w-20 bg-red-900 mt-4 rounded-full"></div>
+            </div>
+            <p class="text-lg text-gray-700 bg-white p-4 rounded-lg shadow-sm">
+                Dado que no pueden procesar toda la información ni maximizar resultados en todas las áreas, recurren a estrategias de adaptación:
+            </p>
+            <div class="space-y-4">
+                <div class="flex items-start gap-4 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <div class="bg-red-100 p-3 rounded-full text-red-900 mt-1">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-800">"Satisficing" (Satisfacción vs. Maximización)</h4>
+                        <p class="text-gray-600 mt-1">En lugar de buscar la nota perfecta o el aprendizaje exhaustivo, el estudiante hace "lo suficiente" para aprobar las tareas más urgentes, conservando su limitada energía mental.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <div class="bg-red-100 p-3 rounded-full text-red-900 mt-1">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-800">Apoyo Social (Bucle Negativo)</h4>
+                        <p class="text-gray-600 mt-1">Delegan parte de la carga de procesamiento a sus compañeros. Comparten resúmenes y dividen tareas para reducir la incertidumbre académica de forma colaborativa.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <div class="bg-red-100 p-3 rounded-full text-red-900 mt-1">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-800">Comportamientos Reactivos</h4>
+                        <p class="text-gray-600 mt-1">Cuando los recursos de afrontamiento se agotan, emergen respuestas fisiológicas y psicológicas (insomnio, desmotivación) como mecanismo de defensa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 4: Sesgos y Atajos Mentales -->
+        <div class="slide flex-col h-full space-y-6" id="slide-3">
+            <div class="mb-6 animate-fade-in-down">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Sesgos y Atajos Mentales</h1>
+                <h2 class="text-xl text-gray-500 font-medium">¿Qué heurísticas toman para decidir en este entorno complejo?</h2>
+                <div class="h-1 w-20 bg-red-900 mt-4 rounded-full"></div>
+            </div>
+            <p class="text-lg text-gray-700 bg-white p-4 shadow-sm rounded-lg">
+                Para sobrevivir a la sobrecarga del sistema híbrido, el cerebro de los estudiantes toma atajos cognitivos:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 flex-grow">
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-red-700 flex flex-col h-full">
+                    <div class="text-5xl mb-4">⏳</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">1. Sesgo del Presente (Procrastinación)</h4>
+                    <p class="text-gray-600 flex-grow">Prefieren el alivio inmediato (evitar la tarea ahora) sobre el beneficio a largo plazo. Esto alimenta el <strong>bucle positivo</strong> de estrés identificado en el DSRP.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-red-800 flex flex-col h-full">
+                    <div class="text-5xl mb-4">📅</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">2. Falacia de Planificación</h4>
+                    <p class="text-gray-600 flex-grow">Subestiman el tiempo y la energía que tomará cambiar de entorno virtual a presencial, provocando desorganización de su agenda real.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-red-900 flex flex-col h-full">
+                    <div class="text-5xl mb-4">🧠</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-3">3. Heurística de Disponibilidad</h4>
+                    <p class="text-gray-600 flex-grow">Evalúan la dificultad del semestre basándose en la última experiencia estresante que recuerdan, elevando su ansiedad base.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diapositiva 5: Conclusión Sistémica -->
+        <div class="slide flex-col h-full space-y-6" id="slide-4">
+            <div class="mb-6 animate-fade-in-down">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Conclusión Sistémica</h1>
+                <h2 class="text-xl text-gray-500 font-medium">El estrés como fallo de racionalidad del sistema</h2>
+                <div class="h-1 w-20 bg-red-900 mt-4 rounded-full"></div>
+            </div>
+            <div class="flex flex-col items-center justify-center h-full">
+                <div class="bg-white p-8 rounded-2xl shadow-lg max-w-4xl w-full text-center border border-gray-200">
+                    <div class="mx-auto bg-red-100 w-20 h-20 rounded-full flex items-center justify-center mb-6">
+                        <i data-lucide="alert-triangle" class="w-10 h-10 text-red-900"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">El Problema no es solo el Individuo</h3>
+                    <p class="text-xl text-gray-600 leading-relaxed mb-8 text-left">
+                        El estrés académico no es simplemente una "debilidad" o "falta de organización". Es el <strong>resultado natural de un sistema complejo</strong> donde las demandas estructurales (modalidad híbrida) exceden la capacidad racional de procesamiento de los agentes.
+                    </p>
+                    <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-900 text-left">
+                        <h4 class="text-lg font-bold text-red-900 mb-2">Implicación para el proyecto:</h4>
+                        <p class="text-gray-700">
+                            Las intervenciones universitarias no solo deben enseñar "gestión del tiempo", sino que deben enfocarse en <strong>simplificar los entornos de decisión</strong> para reducir la carga cognitiva sobre los estudiantes.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="bg-white border-t border-gray-200 p-4 flex justify-between items-center px-6 md:px-12 z-10">
+        <button id="btnPrev" class="flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-gray-400 bg-gray-100 cursor-not-allowed">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i> Anterior
+        </button>
+        
+        <div class="flex gap-2 hidden md:flex" id="dotsContainer">
+            <!-- Puntos de navegación generados por JS -->
+        </div>
+
+        <button id="btnNext" class="flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-white bg-red-900 hover:bg-red-800 hover:shadow-md active:scale-95">
+            Siguiente <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+
+        // Lógica de Presentación
+        let currentSlide = 0;
+        const totalSlides = 5;
+        
+        const slides = document.querySelectorAll('.slide');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const currentSlideNum = document.getElementById('currentSlideNum');
+        const progressBar = document.getElementById('progressBar');
+        const dotsContainer = document.getElementById('dotsContainer');
+
+        // Crear los puntos de abajo
+        for(let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-3 h-3 rounded-full transition-all ${i === 0 ? 'bg-red-900 scale-125' : 'bg-gray-300 hover:bg-gray-400'}`;
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.children;
+
+        function updateUI() {
+            // Mostrar/Ocultar diapositivas
+            slides.forEach((slide, index) => {
+                if(index === currentSlide) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Actualizar botones
+            if(currentSlide === 0) {
+                btnPrev.className = "flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-gray-400 bg-gray-100 cursor-not-allowed";
+            } else {
+                btnPrev.className = "flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-red-900 bg-red-50 hover:bg-red-100 hover:shadow-sm active:scale-95";
+            }
+
+            if(currentSlide === totalSlides - 1) {
+                btnNext.className = "flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-gray-400 bg-gray-100 cursor-not-allowed";
+            } else {
+                btnNext.className = "flex items-center gap-2 px-5 py-3 rounded-lg font-bold transition-all text-white bg-red-900 hover:bg-red-800 hover:shadow-md active:scale-95";
+            }
+
+            // Actualizar textos y barras
+            currentSlideNum.textContent = currentSlide + 1;
+            progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+            // Actualizar puntos
+            Array.from(dots).forEach((dot, index) => {
+                dot.className = `w-3 h-3 rounded-full transition-all ${index === currentSlide ? 'bg-red-900 scale-125' : 'bg-gray-300 hover:bg-gray-400'}`;
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateUI();
+        }
+
+        btnPrev.addEventListener('click', () => {
+            if(currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if(currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateUI();
+            }
+        });
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' && currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateUI();
+            }
+            if(e.key === 'ArrowLeft' && currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        });
+    </script>
+</body>
+</html>
